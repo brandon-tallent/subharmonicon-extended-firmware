@@ -135,17 +135,16 @@ uint16_t feature_rhythm_tick(volatile uint16_t *r, uint16_t manual)
     }
     if(manual) {
         /* Stock NEXT forces a divider count whatever PLAY is doing, and the
-         * panel repeats it until Sequencer 1 steps. The sequencers move as
-         * they do on any count: first step after RESET, held-RESET override.
-         * With nothing assigned it reports success and moves nothing. Where
-         * Sequencer 1 can never step, stock does not return; one count is
-         * taken here instead. */
-        uint16_t reachable=(r[0x0e]|r[0x0f]|r[0x10]|r[0x11])&1;
+         * panel repeats it until either sequencer steps. The sequencers move
+         * as they do on any count: first step after RESET, held-RESET
+         * override. With nothing assigned it reports success and moves
+         * nothing. Where no sequencer can ever step, stock does not return;
+         * the seek limit ends it here instead. */
         if(!(r[0x0e]|r[0x0f]|r[0x10]|r[0x11])) return 1;
         stock_divide(r,&seq1,&seq2);
         rhythm_advance(r,0,seq1,0);rhythm_advance(r,1,seq2,0);
         r[0x14]=seq1|seq2;
-        if(seq1 || !reachable || ++rhythm_controls.seek>=NEXT_SEEK_LIMIT) {
+        if(seq1 || seq2 || ++rhythm_controls.seek>=NEXT_SEEK_LIMIT) {
             rhythm_controls.seek=0;
             return 1;
         }
@@ -162,10 +161,10 @@ uint16_t feature_rhythm_tick(volatile uint16_t *r, uint16_t manual)
             if(event[2+i] && (r[0x10+i]&2)) vcf=1;
         }
     } else if(count) {
-        /* All four rhythms route both sequences, and a Sequencer 1 step
-         * fires both envelopes. */
+        /* All four rhythms route both sequences, and a step of either
+         * sequencer fires both envelopes. */
         stock_divide(r,&seq1,&seq2);
-        vca=seq1;vcf=seq1;
+        vca=vcf=seq1|seq2;
     }
     rhythm_advance(r,0,seq1,0);rhythm_advance(r,1,seq2,0);
     r[0x14]=seq1|seq2;r[0x0b]=vca;r[0x0c]=vcf;
