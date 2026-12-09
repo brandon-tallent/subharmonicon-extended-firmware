@@ -28,19 +28,21 @@ small { display:block; color:#535d57; font-size:.875rem; margin-top:.8rem; }
 [hidden] { display:none !important; }
 footer { color:#535d57; font-size:.875rem; }
 .filename { overflow-wrap:anywhere; }
+.version { color:#535d57; margin:-1rem 0 1.5rem; }
 </style>
 
 </head>
 <body>
 <main>
 <h1>Subharmonicon<br>firmware extension</h1>
+<p class="version">Version 0.2.1-dev · <a href="https://github.com/brandon-tallent/subharmonicon-extended-firmware/blob/main/CHANGELOG.md">What’s new</a></p>
 <p>Download <a href="https://www.moogmusic.com/downloads/?product=Subharmonicon">Moog’s firmware 1.1.1</a>, unzip it, then select <span class="filename">Subharmonicon_Firmware_v1_1_1.syx</span> below. Your modified SysEx will download automatically.</p>
 <div class="picker">
 <label for="firmware">Official firmware file</label>
 <input type="file" id="firmware" accept=".syx" aria-describedby="privacy status">
 <small id="privacy">Your file stays in your browser. Nothing is uploaded. This tool also works offline.</small>
 <p id="status" role="status" aria-live="polite"></p>
-<a id="download" download="subharmonicon-tallent-edition.syx" hidden>Download modified SysEx</a>
+<a id="download" download="subharmonicon-tallent-edition-0.2.1-dev.syx" hidden>Download modified SysEx</a>
 <noscript><p>Enable JavaScript to prepare the firmware in your browser.</p></noscript>
 </div>
 <footer>

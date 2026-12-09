@@ -20,6 +20,9 @@ stock-firmware hash, patch address bounds, segment overlap checks, and SysEx
 container validation intact. Delete dead code with its build entries. Do not add
 durable tests for new work; use existing checks and focused temporary experiments.
 
+A change users will notice adds a line under `## Unreleased` in
+`CHANGELOG.md` in the same commit. `VERSION` changes only with a release.
+
 For code changes, run `make check`. Run `make release` when patch generation or
 packaging changes. When an official 1.1.1 SysEx is available, validate that path
 with `SUBH_STOCK_SYSEX=/path/to/firmware.syx make check`. Documentation or agent

@@ -21,14 +21,24 @@ See the [New Features Guide](https://brandon-tallent.github.io/subharmonicon-ext
    and unzip it.
 2. Open the patcher above and select `Subharmonicon_Firmware_v1_1_1.syx`.
    Choose the firmware file, not the ZIP, erase, or invalidate file.
-3. Your Tallent Edition firmware downloads automatically as `subharmonicon-tallent-edition.syx`.
+3. Your Tallent Edition firmware downloads automatically as `subharmonicon-tallent-edition-VERSION.syx`.
 4. Follow the update instructions included in Moog's download, using
-   `subharmonicon-tallent-edition.syx` in place of the official firmware file. Keep using
+   `subharmonicon-tallent-edition-VERSION.syx` in place of the official firmware file. Keep using
    Moog's supplied invalidate and erase files as instructed.
 
 Your firmware stays in your browser; nothing is uploaded. To use the patcher
 offline, click **Save this tool for offline use** on the page, then open the
 downloaded HTML file in a current browser.
+
+## Versions
+
+The patcher shows the version at the top of the page, and the file it makes
+carries it in its name. A version ending in `-dev` is a build between
+releases.
+
+[CHANGELOG.md](CHANGELOG.md) lists the changes in each release.
+[Releases](https://github.com/brandon-tallent/subharmonicon-extended-firmware/releases)
+has the patcher for each release.
 
 ## Building from source
 

@@ -29,19 +29,25 @@ def main():
     template = (web / 'patcher.template.html').read_text()
     if template.count('<!-- PATCHER_SCRIPT -->') != 1:
         raise ValueError('browser template must contain exactly one script marker')
-    html = template.replace('<!-- PATCHER_SCRIPT -->', script)
+    if '{{VERSION}}' not in template:
+        raise ValueError('browser template must show the version')
+    version = (ROOT / 'VERSION').read_text().strip()
+    if not re.fullmatch(r'\d+\.\d+\.\d+(-dev)?', version):
+        raise ValueError('VERSION must be MAJOR.MINOR.PATCH, optionally ending -dev')
+    html = template.replace('{{VERSION}}', version).replace('<!-- PATCHER_SCRIPT -->', script)
     (ROOT / 'patcher.html').write_text(html)
     (dist / 'subharmonicon-patcher.html').write_text(html)
     manifest = {
         'format': 1,
         'baseline': '20260906-tallent-mod',
+        'version': version,
         'files': {
             'subharmonicon.subhpatch': hashlib.sha256(patch).hexdigest(),
             'subharmonicon-patcher.html': hashlib.sha256(html.encode()).hexdigest(),
         },
     }
     (dist / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
-    print(f'Packaged extension-only patch and browser HTML in {dist}; no full firmware image included')
+    print(f'Packaged version {version}: extension-only patch and browser HTML in {dist}; no full firmware image included')
 
 
 if __name__ == '__main__':

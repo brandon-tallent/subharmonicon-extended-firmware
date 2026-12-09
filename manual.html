@@ -241,11 +241,11 @@ footer p { margin-bottom:.6rem; }
 <p>The Tallent Edition isn’t distributed as a file you can load directly. Instead, a small tool adds it to your own copy of Moog’s firmware, right in your web browser. Nothing is uploaded anywhere.</p>
 <ol>
 <li>Download Subharmonicon Firmware v1.1.1 from <a href="https://www.moogmusic.com/downloads/?product=Subharmonicon">Moog’s downloads page</a> and unzip it.</li>
-<li>Open <a class="address" href="https://brandon-tallent.github.io/subharmonicon-extended-firmware/">brandon-tallent.github.io/subharmonicon-extended-firmware</a> and select <samp>Subharmonicon_Firmware_v1_1_1.syx</samp> from the folder you just unzipped. A new file, <samp>subharmonicon-tallent-edition.syx</samp>, will download automatically.</li>
+<li>Open <a class="address" href="https://brandon-tallent.github.io/subharmonicon-extended-firmware/">brandon-tallent.github.io/subharmonicon-extended-firmware</a> and select <samp>Subharmonicon_Firmware_v1_1_1.syx</samp> from the folder you just unzipped. A new file, <samp>subharmonicon-tallent-edition-</samp><var>version</var><samp>.syx</samp>, will download automatically.</li>
 <li>Connect your MIDI interface’s output to the Subharmonicon MIDI IN jack using the adapter, and select that interface in your SysEx application.</li>
 <li>Send <samp>subharmonicon_FIRMWARE_INVALIDATE.syx</samp> from Moog’s folder. The Step 1 LED of Sequencer 1 will blink.</li>
 <li>Send <samp>subharmonicon_FIRMWARE_ERASE.syx</samp>. The Step 2 LED of Sequencer 1 will blink.</li>
-<li>Send <samp>subharmonicon-tallent-edition.syx</samp>. The Sequencer 2 LEDs fill up from left to right as the file arrives, which takes a couple of minutes. Then the Step 3 LED of Sequencer 1 blinks a few times, and Subharmonicon restarts with its customary light show. You’re done.</li>
+<li>Send <samp>subharmonicon-tallent-edition-</samp><var>version</var><samp>.syx</samp>. The Sequencer 2 LEDs fill up from left to right as the file arrives, which takes a couple of minutes. Then the Step 3 LED of Sequencer 1 blinks a few times, and Subharmonicon restarts with its customary light show. You’re done.</li>
 </ol>
 <p class="note"><b>Note</b> Steps 3 to 6 are Moog’s own update procedure, with our file standing in for theirs at the end. The firmware update instructions in Moog’s download describe it in more detail, including what to try if a file doesn’t seem to arrive.</p>
 
